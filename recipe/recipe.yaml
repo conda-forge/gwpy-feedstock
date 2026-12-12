@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "4.1.0"
+  version: "4.2.0"
 
 package:
   name: gwpy
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/g/gwpy/gwpy-${{ version }}.tar.gz
-  sha256: f77342063a55515f1c49056aea89e052e3a4e615ee5c504ac1f6c64a68e709de
+  sha256: 621ec6e038757b8ee77a3154c6f3eeae3e826669629abde3a576e6a2ef9464e2
 
 build:
   number: 0
