@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "4.1.0"
+  version: "4.2.0"
 
 package:
   name: gwpy
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/g/gwpy/gwpy-${{ version }}.tar.gz
-  sha256: f77342063a55515f1c49056aea89e052e3a4e615ee5c504ac1f6c64a68e709de
+  sha256: 621ec6e038757b8ee77a3154c6f3eeae3e826669629abde3a576e6a2ef9464e2
 
 build:
   number: 0
@@ -29,41 +29,53 @@ requirements:
     - uv
     - wheel
   run:
-    - astropy-base >=6.1.6
+    - astropy-base >=7.0.0
     - dateparser >=1.2.0
     - dqsegdb2 >=1.3.0
     - gwdatafind >=2.1.0
-    - gwosc >=0.6.0
+    - gwosc >=0.7.1
     - h5py >=3.11.0
     - igwn-segments >=2.0.0
     - ligotimegps >=2.1.0
     - matplotlib-base >=3.8.0
-    - numpy >=1.24.4
+    - numpy >=2.0.0
     - packaging >=24.2
     - python >=${{ python_min }}
     - python-dateutil >=2.9.0
     - requests >=2.32.3
     - scipy >=1.12.0
     - tqdm >=4.67.0
+  run_constraints:
+    # From GWpy's optional-depedencies
+    - arrakis-python >=0.14.0
+    - igwn-auth-utils >=1.2.0
+    - inspiral-range >=0.9.3
+    - pandas >=2.3.3
+    - python-framel >=8.40.1,!=8.46.0
+    - python-gssapi >=1.9.0
+    - python-ldas-tools-framecpp >=2.6.12
+    - scitokens >=1.9.7
+    - sqlalchemy >=2.0.45
+    - uproot >=4.1.5
 
 tests:
   - requirements:
       run:
-        - arrakis-python >=0.14.0
+        - arrakis-python
         - beautifulsoup4
-        - inspiral-range >=0.9.3
+        - inspiral-range
         - pip
         - pytest >=8.4
         - pytest-freezer >=0.4.9
         - pytest-requires >=0.1.0
         - pytest-xdist >=3.8.0
         - python ${{ python_min }}.*
-        - python-framel >=8.40.1
+        - python-framel
         - python-lal
         - python-lalframe
         - python-ldas-tools-framecpp
         - requests-mock >=1.12.1
-        - uproot >=4.1.5
+        - uproot
     script:
       # Check metadata
       - python -m pip check
