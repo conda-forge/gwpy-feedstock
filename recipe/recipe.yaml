@@ -45,25 +45,37 @@ requirements:
     - requests >=2.32.3
     - scipy >=1.12.0
     - tqdm >=4.67.0
+  run_constraints:
+    # From GWpy's optional-depedencies
+    - arrakis-python >=0.14.0
+    - igwn-auth-utils >=1.2.0
+    - inspiral-range >=0.9.3
+    - pandas >=2.3.3
+    - python-framel >=8.40.1,!=8.46.0
+    - python-gssapi >=1.9.0
+    - python-ldas-tools-framecpp >=2.6.12
+    - scitokens >=1.9.7
+    - sqlalchemy >=2.0.45
+    - uproot >=4.1.5
 
 tests:
   - requirements:
       run:
-        - arrakis-python >=0.14.0
+        - arrakis-python
         - beautifulsoup4
-        - inspiral-range >=0.9.3
+        - inspiral-range
         - pip
         - pytest >=8.4
         - pytest-freezer >=0.4.9
         - pytest-requires >=0.1.0
         - pytest-xdist >=3.8.0
         - python ${{ python_min }}.*
-        - python-framel >=8.40.1
+        - python-framel
         - python-lal
         - python-lalframe
         - python-ldas-tools-framecpp
         - requests-mock >=1.12.1
-        - uproot >=4.1.5
+        - uproot
     script:
       # Check metadata
       - python -m pip check
