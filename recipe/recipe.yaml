@@ -29,16 +29,16 @@ requirements:
     - uv
     - wheel
   run:
-    - astropy-base >=6.1.6
+    - astropy-base >=7.0.0
     - dateparser >=1.2.0
     - dqsegdb2 >=1.3.0
     - gwdatafind >=2.1.0
-    - gwosc >=0.6.0
+    - gwosc >=0.7.1
     - h5py >=3.11.0
     - igwn-segments >=2.0.0
     - ligotimegps >=2.1.0
     - matplotlib-base >=3.8.0
-    - numpy >=1.24.4
+    - numpy >=2.0.0
     - packaging >=24.2
     - python >=${{ python_min }}
     - python-dateutil >=2.9.0
